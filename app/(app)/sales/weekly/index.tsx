@@ -190,6 +190,14 @@ export default function WeeklyScreen() {
     <View style={styles.root}>
       <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
         <Text style={styles.headerTitle}>Weekly Ledger</Text>
+        <TouchableOpacity
+          style={styles.filterBtn}
+          onPress={() => router.push("/(app)/sales/report" as any)}
+          activeOpacity={0.7}
+        >
+          <Feather name="filter" size={14} color={colors.indigo[600]} />
+          <Text style={styles.filterBtnText}>Filter</Text>
+        </TouchableOpacity>
       </View>
 
       {!ready ? (
@@ -259,12 +267,12 @@ export default function WeeklyScreen() {
                   value: fmt(w.profit),
                   color: colors.indigo[600],
                 },
-                {
-                  label: "Net Profit",
-                  icon: "trending-up",
-                  value: fmt(w.netProfit),
-                  color: colors.green[600],
-                },
+                // {
+                //   label: "Net Profit",
+                //   icon: "trending-up",
+                //   value: fmt(w.netProfit),
+                //   color: colors.green[600],
+                // },
                 {
                   label: "Collected",
                   icon: "download",
@@ -357,7 +365,17 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.gray[100],
   },
-  headerTitle: { fontSize: 17, fontWeight: "800", color: colors.gray[900] },
+  headerTitle: { fontSize: 17, fontWeight: "800", color: colors.gray[900], flex: 1 },
+  filterBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    backgroundColor: colors.indigo[50],
+    borderRadius: 20,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  filterBtnText: { fontSize: 12, fontWeight: "700", color: colors.indigo[600] },
 
   scrollContent: { padding: 16, gap: 10, paddingBottom: 40 },
 

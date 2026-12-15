@@ -140,12 +140,12 @@ export default function MonthlyScreen() {
                   value: fmt(m.profit),
                   color: colors.indigo[600],
                 },
-                {
-                  label: "Net Profit",
-                  icon: "trending-up",
-                  value: fmt(m.netProfit),
-                  color: colors.green[600],
-                },
+                // {
+                //   label: "Net Profit",
+                //   icon: "trending-up",
+                //   value: fmt(m.netProfit),
+                //   color: colors.green[600],
+                // },
                 {
                   label: "Collected",
                   icon: "download",

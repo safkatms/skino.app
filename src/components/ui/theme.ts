@@ -95,3 +95,58 @@ export const colors = {
     900: '#4C1D95',
   },
 };
+
+/** Semantic tokens — prefer these over raw palette values in components. */
+export const semantic = {
+  bg: colors.gray[50],
+  surface: colors.white,
+  border: '#EEF0F5',
+  divider: colors.gray[100],
+  brand: colors.indigo[600],
+  text: {
+    primary: colors.gray[900],
+    secondary: colors.gray[600],
+    /** Lightest color allowed for readable text on white (AA). */
+    muted: colors.gray[500],
+    inverse: colors.white,
+  },
+  success: colors.green[600],
+  danger: colors.red[500],
+};
+
+export type MetricKey =
+  | 'sales'
+  | 'profit'
+  | 'netProfit'
+  | 'actualProfit'
+  | 'collected'
+  | 'returned'
+  | 'marketing'
+  | 'due';
+
+/** Single source of truth for how each business metric is colored / iconed. */
+export const metricColors: Record<
+  MetricKey,
+  { color: string; bg: string; icon: 'shopping-cart' | 'dollar-sign' | 'trending-up' | 'check-square' | 'download' | 'rotate-ccw' | 'radio' | 'file-text' }
+> = {
+  sales: { color: colors.gray[900], bg: colors.gray[100], icon: 'shopping-cart' },
+  profit: { color: colors.indigo[600], bg: colors.indigo[50], icon: 'dollar-sign' },
+  netProfit: { color: colors.green[600], bg: colors.green[50], icon: 'trending-up' },
+  actualProfit: { color: colors.blue[600], bg: colors.blue[50], icon: 'check-square' },
+  collected: { color: colors.green[600], bg: colors.green[50], icon: 'download' },
+  returned: { color: colors.orange[600], bg: colors.orange[50], icon: 'rotate-ccw' },
+  marketing: { color: colors.purple[500], bg: colors.purple[50], icon: 'radio' },
+  due: { color: colors.red[500], bg: colors.red[50], icon: 'file-text' },
+};
+
+export const radius = { sm: 8, md: 12, lg: 16, xl: 20, pill: 999 } as const;
+
+export const shadow = {
+  card: {
+    shadowColor: '#000',
+    shadowOpacity: 0.04,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
+  },
+} as const;
